@@ -1,0 +1,1038 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  background-color: #FCF0F0;
+}
+
+img, video, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+p, h1, h2, h3, a, span {
+  overflow-wrap: break-word;
+}
+
+.container {
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 16px;
+}
+
+.header-left-part {
+    display: flex;
+    align-items: center;
+}
+
+.main-nav {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E1BCC3;
+}
+
+article {
+  background: #FFF5F6;
+  border-radius: 28px;
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid #F3DADD;
+  box-shadow: 0 4px 24px rgba(97, 43, 56, 0.04);
+}
+
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: #612B38;
+  text-decoration: none;
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 560;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.25;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ===== ПК: навигация возвращается в шапку справа ===== */
+@media (min-width: 860px) {
+  .main-nav {
+    flex-basis: auto;
+    display: flex;
+    gap: 24px;
+    padding-top: 0;
+    border-top: none;
+  }
+  .main-nav a {
+    justify-content: flex-start;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+  }
+}
+
+.site-name-header {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  color: #612B38;
+  line-height: 1.2;
+}
+
+.site-slogan {
+  font-size: clamp(11px, 1vw, 12px);
+  color: #CC7389;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* ===== Интро ===== */
+.intro-text .line-1,
+.intro-text .line-2,
+.intro-text .line-3 {
+  font-size: clamp(36px, 7vw, 86px);
+  font-weight: 600;
+  line-height: 1.0;
+  margin: 0;
+}
+.line-1 { color: #612B38;}
+.line-2,
+.line-3 { color: #C87388;}
+
+.intro-subtitle {
+  font-size: clamp(17px, 2vw, 24px);
+  font-weight: 500;
+  color: #612B38;
+  line-height: 1.3;
+  margin: 16px 0 8px;
+}
+
+.description {
+  font-size: clamp(15px, 1.6vw, 20px);
+  font-weight: 500;
+  color: #61545B;
+  line-height: 1.5;
+  max-width: 60ch;
+  margin: 0 0 16px;
+}
+
+/* ===== Заголовки секций (52px) ===== */
+.line-4 {
+  font-size: clamp(26px, 4vw, 52px);
+  font-weight: 600;
+  color: #56333A;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.5vw, 32px);
+  padding-block: 16px;
+}
+
+.intro-block {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.intro-text { flex: 1 1 40%; }
+.intro-image { flex: 1 1 55%; }
+
+@media (max-width: 860px) {
+  .intro-block {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .intro-text,
+  .intro-image { flex-basis: auto; }
+  .intro-image img { width: 100%; }
+}
+
+.intro-block {
+  display: flex;
+  align-items: stretch;
+  gap: 40px;
+}
+.intro-text    { align-self: flex-start; }
+.intro-image   {
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+}
+
+.intro-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  background: #FCDFE3;
+  border-radius: 24px;
+  padding: 16px;
+}
+
+.intro-bar section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+}
+.intro-bar .preview-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.intro-bar section p {
+  font-size: clamp(14px, 1.4vw, 18px);
+  color: #86505E;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.about-cancer,
+.prevention-block {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.about-text,
+.prevention-text { flex: 1 1 50%; }
+.about-cancer > section:last-child,
+.prevention-block > section:last-child { flex: 1 1 50%; }
+
+@media (max-width: 860px) {
+  .about-cancer,
+  .prevention-block { flex-direction: column; gap: 24px; }
+  .about-cancer > section:last-child,
+  .prevention-block > section:last-child { flex-basis: auto; }
+  .about-cancer img,
+  .prevention-block img { width: 100%; }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  background: #FEDFE4;
+  color: #9D606F;
+  text-transform: uppercase;
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.intro-button,
+.about-button,
+.prevention-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  min-height: 56px;
+  padding: 12px 28px;
+  font-size: clamp(16px, 1.4vw, 18px);
+  font-weight: 600;
+  border-radius: 40px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.25s, transform 0.15s;
+  gap: 10px;
+}
+
+.intro-button {
+  background: #A34962;
+  color: #fff;
+}
+.intro-button:hover { background: #8f3f56; }
+.intro-button:active { transform: scale(0.98); }
+
+.about-button,
+.prevention-button {
+  background: #FEDFE4;
+  border: 2px solid #A34962;
+  color: #A34962;
+}
+
+/* фокус для клавиатуры */
+.intro-button:focus-visible,
+.about-button:focus-visible,
+.prevention-button:focus-visible {
+  outline: 2px solid #612B38;
+  outline-offset: 3px;
+}
+
+.btn-arrow {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.25s ease;
+}
+
+/* анимация: стрелка сдвигается вправо при наведении */
+.intro-button:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.about-button:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.prevention-button:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.intro-button--back {
+  flex-direction: row;
+}
+
+@media (hover: hover) {
+  .intro-button--back:hover .btn-arrow {
+    transform: translateX(-4px);
+  }
+}
+
+.intro-button--back:active .btn-arrow {
+  transform: translateX(-2px);
+}
+
+/* ===== Сетка карточек ===== */
+.prevention-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ===== Карточка ===== */
+.prevention-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 20px 16px;
+  background: #FCDFE3;
+  border-radius: 20px;
+  border: 1px solid #E1BCC3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: 0;
+}
+
+.prevention-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(97, 43, 56, 0.08);
+}
+
+/* ===== Иконка ===== */
+.card-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  color: #86505E;
+  stroke: currentColor;
+}
+
+/* ===== Текст ===== */
+.prevention-card p {
+  margin: 0;
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 500;
+  color: #56333A;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+/* ===== Адаптив: 4 → 2 → 1 ===== */
+@media (max-width: 1024px) {
+  .prevention-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .prevention-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .prevention-card {
+    padding: 14px 10px;
+    gap: 8px;
+  }
+  .card-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .prevention-card p {
+    font-size: 13px;
+  }
+}
+
+/* ----- Страница about.html ----- */
+
+/* ----- Заголовок страницы ----- */
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 600;
+  color: #56333A;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* ----- Оглавление ----- */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #FCDFE3;
+  color: #86505E;
+  text-decoration: none;
+  font-size: clamp(13px, 1.2vw, 15px);
+  font-weight: 600;
+  border: 1px solid #E1BCC3;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@media (hover: hover) {
+  .toc a:hover {
+    background: #FEDFE4;
+    color: #612B38;
+  }
+}
+
+/* ----- Контентные блоки ----- */
+.content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* акцентный вариант — для «тревожных признаков» */
+.content-block--warn {
+  border-left: 4px solid #A34962;
+}
+
+/* ----- Списки ----- */
+.key-points,
+.risk-list,
+.sign-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.key-points li,
+.risk-list li,
+.sign-list li {
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: #56333A;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.key-points strong,
+.risk-list strong {
+  color: #612B38;
+}
+
+/* «тревожные» пункты — маркер другого цвета */
+.sign-list li::marker {
+  color: #A34962;
+}
+
+/* ----- Примечания ----- */
+.note {
+  margin: 4px 0 0;
+  padding: 14px 18px;
+  background: #FCDFE3;
+  border-radius: 14px;
+  font-size: clamp(14px, 1.4vw, 16px);
+  color: #86505E;
+  line-height: 1.5;
+}
+
+.note--warn {
+  background: #FEDFE4;
+  border-left: 3px solid #A34962;
+  color: #612B38;
+}
+
+/* ----- CTA-блок внизу ----- */
+.content-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* ----- Логотип-ссылка в шапке ----- */
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ----- Активный пункт навигации ----- */
+.main-nav a[aria-current="page"] {
+  color: #A34962;
+  position: relative;
+}
+
+.main-nav a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: #A34962;
+  border-radius: 1px;
+}
+
+/* ----- Страница prevention.html ----- */
+
+/* ----- Акцентный блок (маммография) ----- */
+.highlight-block {
+  background: #FCDFE3;
+  border: 1px solid #E1BCC3;
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.mammo-fact {
+  font-size: clamp(17px, 2vw, 22px);
+  color: #612B38;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.mammo-fact strong {
+  font-size: 1.15em;
+}
+
+/* ----- Две карточки в ряд ----- */
+.two-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .two-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-card {
+  background: #FFF5F6;
+  border: 1px solid #F3DADD;
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.info-card__title {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  color: #612B38;
+  line-height: 1.2;
+}
+
+/* ----- Чек-лист ----- */
+.check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 28px;
+  font-size: clamp(15px, 1.5vw, 17px);
+  color: #56333A;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.check-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FCDFE3;
+  border: 2px solid #C87388;
+}
+
+/* «тревожный» чек-лист — маркер бордовый */
+.check-list--warn li::before {
+  background: #FEDFE4;
+  border-color: #A34962;
+}
+
+/* ----- Тревожная карточка ----- */
+.alert-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #FEDFE4;
+  border-left: 4px solid #A34962;
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 24px);
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  color: #A34962;
+  margin-top: 2px;
+}
+
+.alert-card p {
+  margin: 0 0 8px;
+  font-size: clamp(14px, 1.5vw, 16px);
+  color: #612B38;
+  line-height: 1.5;
+}
+
+.alert-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ----- Три уровня профилактики ----- */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.level-card {
+  background: #FFF5F6;
+  border: 1px solid #F3DADD;
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.level-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #A34962;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.level-title {
+  margin: 0;
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 600;
+  color: #612B38;
+}
+
+.level-desc {
+  margin: 0;
+  font-size: clamp(14px, 1.5vw, 16px);
+  color: #56333A;
+  line-height: 1.5;
+}
+
+/* -----Страница diagnostics.html ----- */
+
+/* ----- Сетка методов ----- */
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .methods-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.method-card {
+  background: #FFF5F6;
+  border: 1px solid #F3DADD;
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.method-card--accent {
+  background: #FCDFE3;
+  border-color: #E1BCC3;
+}
+
+.method-card--full {
+  grid-column: 1 / -1;
+}
+
+.method-icon {
+  flex-shrink: 0;
+  color: #86505E;
+  stroke: currentColor;
+}
+
+.method-title {
+  margin: 0;
+  font-size: clamp(17px, 1.8vw, 20px);
+  font-weight: 600;
+  color: #612B38;
+  line-height: 1.2;
+}
+
+.method-desc {
+  margin: 0;
+  font-size: clamp(14px, 1.5vw, 16px);
+  color: #56333A;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* ----- Timeline «как это происходит» ----- */
+
+.flow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  counter-reset: flow;
+}
+
+.flow-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.flow-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #A34962;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.flow-list p {
+  margin: 0;
+  font-size: clamp(15px, 1.6vw, 17px);
+  color: #56333A;
+  line-height: 1.55;
+  padding-top: 6px;
+}
+
+/* ----- Медиа самообследования (памятка + гифка) ----- */
+
+.self-exam-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .self-exam-media {
+    grid-template-columns: 1fr;
+  }
+}
+
+.self-exam-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.self-exam-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  border: 1px solid #F3DADD;
+  background: #FFF5F6;
+}
+
+.self-exam-figure figcaption {
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: #86505E;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ----- BI-RADS таблица ----- */
+.birads-table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #F3DADD;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.birads-row {
+  display: grid;
+  grid-template-columns: clamp(100px, 14vw, 140px) 1fr 1.2fr;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #F3DADD;
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: #56333A;
+  line-height: 1.45;
+  align-items: center;
+}
+
+.birads-row:last-child {
+  border-bottom: none;
+}
+
+.birads-row--head {
+  background: #FCDFE3;
+  font-weight: 600;
+  color: #612B38;
+  font-size: clamp(12px, 1.2vw, 14px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.birads-row--watch {
+  background: #FFF5F6;
+}
+
+.birads-row--warn {
+  background: #FEDFE4;
+}
+
+.birads-cat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #A34962;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.birads-row--head .birads-cat {
+  background: transparent;
+  color: #612B38;
+}
+
+@media (max-width: 600px) {
+  .birads-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 12px;
+  }
+  .birads-row--head {
+    display: none;
+  }
+  .birads-row > span:not(.birads-cat) {
+    padding-left: 0;
+  }
+}
+
+/* ----- Подвал сайта ----- */
+
+.site-footer {
+  margin-top: clamp(32px, 6vw, 64px);
+  padding-block: clamp(28px, 5vw, 48px);
+  background: #FCDFE3;
+  border-top: 1px solid #E1BCC3;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 4vw, 32px);
+}
+
+/* ----- Бренд ----- */
+.footer-brand .header-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.footer-brand .site-name-header {
+  font-size: clamp(24px, 3vw, 36px);   /* меньше, чем в шапке */
+}
+
+/* ----- Навигация ----- */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;                    /* тап-зона */
+  color: #612B38;
+  text-decoration: none;
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 560;
+  transition: color 0.2s;
+}
+
+@media (hover: hover) {
+  .footer-nav a:hover {
+    color: #A34962;
+  }
+}
+
+/* ----- Дисклеймер ----- */
+.footer-disclaimer {
+  margin: 0;
+  padding: clamp(14px, 2.5vw, 20px) clamp(16px, 3vw, 24px);
+  background: #FFF5F6;
+  border-radius: 14px;
+  border-left: 3px solid #A34962;
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: #612B38;
+  line-height: 1.5;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ----- Копирайт ----- */
+.footer-copy {
+  text-align: center;
+  margin: 0;
+  font-size: clamp(12px, 1.2vw, 14px);
+  color: #86505E;
+}
+
+/* ===== Навигация в 2 колонки ===== */
+@media (max-width: 600px) {
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+  }
+  .footer-nav a {
+    justify-content: flex-start;
+    font-size: 14px;
+  }
+}
+
+/* ===== ПК: бренд и навигация в ряд ===== */
+@media (min-width: 860px) {
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand nav"
+      "disclaimer disclaimer"
+      "copy copy";
+    align-items: center;
+    gap: 24px 40px;
+  }
+  .footer-brand { grid-area: brand; }
+  .footer-nav   { grid-area: nav; justify-content: flex-end; }
+  .footer-disclaimer { grid-area: disclaimer; }
+  .footer-copy  { grid-area: copy; }
+}
+
+@media (min-width: 860px) {
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand nav"
+      "disclaimer disclaimer"
+      "copy copy";
+    align-items: center;
+    gap: 24px 40px;
+  }
+  .footer-disclaimer {
+    grid-area: disclaimer;
+    width: 100%;
+  }
+}
