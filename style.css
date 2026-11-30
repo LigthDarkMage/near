@@ -77,7 +77,6 @@ article {
   transition: background-color 0.2s, color 0.2s;
 }
 
-/* ===== ПК: навигация возвращается в шапку справа ===== */
 @media (min-width: 860px) {
   .main-nav {
     flex-basis: auto;
@@ -138,7 +137,6 @@ article {
   margin: 0 0 16px;
 }
 
-/* ===== Заголовки секций (52px) ===== */
 .line-4 {
   font-size: clamp(26px, 4vw, 52px);
   font-weight: 600;
@@ -294,7 +292,6 @@ main {
   transition: transform 0.25s ease;
 }
 
-/* анимация: стрелка сдвигается вправо при наведении */
 .intro-button:hover .btn-arrow {
   transform: translateX(4px);
 }
@@ -321,14 +318,12 @@ main {
   transform: translateX(-2px);
 }
 
-/* ===== Сетка карточек ===== */
 .prevention-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
-/* ===== Карточка ===== */
 .prevention-card {
   display: flex;
   flex-direction: column;
@@ -348,7 +343,6 @@ main {
   box-shadow: 0 6px 16px rgba(97, 43, 56, 0.08);
 }
 
-/* ===== Иконка ===== */
 .card-icon {
   width: 40px;
   height: 40px;
@@ -357,7 +351,6 @@ main {
   stroke: currentColor;
 }
 
-/* ===== Текст ===== */
 .prevention-card p {
   margin: 0;
   font-size: clamp(14px, 1.2vw, 16px);
@@ -367,7 +360,6 @@ main {
   overflow-wrap: break-word;
 }
 
-/* ===== Адаптив: 4 → 2 → 1 ===== */
 @media (max-width: 1024px) {
   .prevention-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -395,9 +387,7 @@ main {
   }
 }
 
-/* ----- Страница about.html ----- */
-
-/* ----- Заголовок страницы ----- */
+/* страница about */
 .page-hero {
   display: flex;
   flex-direction: column;
@@ -412,7 +402,6 @@ main {
   margin: 0;
 }
 
-/* ----- Оглавление ----- */
 .toc {
   display: flex;
   flex-wrap: wrap;
@@ -442,19 +431,17 @@ main {
   }
 }
 
-/* ----- Контентные блоки ----- */
 .content-block {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* акцентный вариант — для «тревожных признаков» */
 .content-block--warn {
   border-left: 4px solid #A34962;
 }
 
-/* ----- Списки ----- */
+/* Списки */
 .key-points,
 .risk-list,
 .sign-list {
@@ -484,7 +471,7 @@ main {
   color: #A34962;
 }
 
-/* ----- Примечания ----- */
+/* Примечания */
 .note {
   margin: 4px 0 0;
   padding: 14px 18px;
@@ -501,7 +488,6 @@ main {
   color: #612B38;
 }
 
-/* ----- CTA-блок внизу ----- */
 .content-cta {
   display: flex;
   flex-direction: column;
@@ -509,7 +495,6 @@ main {
   gap: 12px;
 }
 
-/* ----- Логотип-ссылка в шапке ----- */
 .header-logo {
   display: flex;
   align-items: center;
@@ -518,7 +503,6 @@ main {
   color: inherit;
 }
 
-/* ----- Активный пункт навигации ----- */
 .main-nav a[aria-current="page"] {
   color: #A34962;
   position: relative;
@@ -535,9 +519,8 @@ main {
   border-radius: 1px;
 }
 
-/* ----- Страница prevention.html ----- */
+/* страница prevention.html */
 
-/* ----- Акцентный блок (маммография) ----- */
 .highlight-block {
   background: #FCDFE3;
   border: 1px solid #E1BCC3;
@@ -556,7 +539,6 @@ main {
   font-size: 1.15em;
 }
 
-/* ----- Две карточки в ряд ----- */
 .two-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -588,7 +570,6 @@ main {
   line-height: 1.2;
 }
 
-/* ----- Чек-лист ----- */
 .check-list {
   margin: 0;
   padding: 0;
@@ -619,13 +600,11 @@ main {
   border: 2px solid #C87388;
 }
 
-/* «тревожный» чек-лист — маркер бордовый */
 .check-list--warn li::before {
   background: #FEDFE4;
   border-color: #A34962;
 }
 
-/* ----- Тревожная карточка ----- */
 .alert-card {
   display: flex;
   gap: 14px;
@@ -653,7 +632,7 @@ main {
   margin-bottom: 0;
 }
 
-/* ----- Три уровня профилактики ----- */
+/* три уровня */
 .levels-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -704,9 +683,9 @@ main {
   line-height: 1.5;
 }
 
-/* -----Страница diagnostics.html ----- */
+/* страница diagnostics.html */
 
-/* ----- Сетка методов ----- */
+/* сетка методов */
 .methods-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -761,8 +740,6 @@ main {
   overflow-wrap: break-word;
 }
 
-/* ----- Timeline «как это происходит» ----- */
-
 .flow-list {
   list-style: none;
   margin: 0;
@@ -801,7 +778,7 @@ main {
   padding-top: 6px;
 }
 
-/* ----- Медиа самообследования (памятка + гифка) ----- */
+/* (памятка + гифка) */
 
 .self-exam-media {
   display: grid;
@@ -840,7 +817,7 @@ main {
   line-height: 1.4;
 }
 
-/* ----- BI-RADS таблица ----- */
+/* BI-RADS таблица */
 .birads-table {
   display: flex;
   flex-direction: column;
@@ -915,7 +892,7 @@ main {
   }
 }
 
-/* ----- Подвал сайта ----- */
+/* Подвал сайта */
 
 .site-footer {
   margin-top: clamp(32px, 6vw, 64px);
@@ -930,7 +907,6 @@ main {
   gap: clamp(20px, 4vw, 32px);
 }
 
-/* ----- Бренд ----- */
 .footer-brand .header-logo {
   display: inline-flex;
   align-items: center;
@@ -940,10 +916,9 @@ main {
 }
 
 .footer-brand .site-name-header {
-  font-size: clamp(24px, 3vw, 36px);   /* меньше, чем в шапке */
+  font-size: clamp(24px, 3vw, 36px);
 }
 
-/* ----- Навигация ----- */
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
@@ -953,7 +928,7 @@ main {
 .footer-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;                    /* тап-зона */
+  min-height: 44px;
   color: #612B38;
   text-decoration: none;
   font-size: clamp(14px, 1.4vw, 16px);
@@ -967,7 +942,7 @@ main {
   }
 }
 
-/* ----- Дисклеймер ----- */
+/* дисклеймер */
 .footer-disclaimer {
   margin: 0;
   padding: clamp(14px, 2.5vw, 20px) clamp(16px, 3vw, 24px);
@@ -981,7 +956,7 @@ main {
   box-sizing: border-box;
 }
 
-/* ----- Копирайт ----- */
+/* копирайт */
 .footer-copy {
   text-align: center;
   margin: 0;
@@ -989,7 +964,7 @@ main {
   color: #86505E;
 }
 
-/* ===== Навигация в 2 колонки ===== */
+/* навигация в 2 колонки */
 @media (max-width: 600px) {
   .footer-nav {
     display: grid;
@@ -1002,7 +977,6 @@ main {
   }
 }
 
-/* ===== ПК: бренд и навигация в ряд ===== */
 @media (min-width: 860px) {
   .footer-inner {
     display: grid;
